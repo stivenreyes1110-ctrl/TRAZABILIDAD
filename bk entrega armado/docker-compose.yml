@@ -1,0 +1,7 @@
+services:
+  app:
+    build: .
+    container_name: Facturacion_cop_app
+    ports:
+      - "3001:3001"
+    restart: unless-stopped

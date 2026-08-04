@@ -1,0 +1,34 @@
+/*
+//--------------------------------EVENTOS CRUD----------------------------------------
+document.getElementById("factus").addEventListener("click", async function () {
+    cargaFacturas();
+    paginaActual = 1;
+    vista = 'facturacion'
+})
+
+
+          <p><strong>NUMERO FACTURA: <span class="" id="modal_numfactura"></span></strong></p>
+                                <p><strong>ESTADO: <span class="" id="modal_estadofactura"></span></strong></p>
+                                <p><strong>VALOR: $<span class="" id="modal_valor"></span></strong></p>
+                                <p><strong>ENTIDAD: <span class="" id="modal_entidad"></span></strong></p>
+
+document.getElementById('formBusqueda').addEventListener('submit', function (e) {
+    e.preventDefault();
+    document.getElementById('buscarFactura').value;
+    paginaActual = 1;
+    document.getElementById('numeroPagina').textContent = `Pagina ${paginaActual}`;
+    cargaFacturas();
+
+})
+
+
+//ACTUALIZACION DE ENVIO
+
+
+
+document.getElementById("radicas").addEventListener("click", async function () {
+    cargaRadicacion();
+    paginaActual = 1;
+    vista = 'radicacion'
+})
+*/

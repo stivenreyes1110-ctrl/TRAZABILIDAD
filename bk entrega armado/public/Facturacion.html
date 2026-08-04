@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Entrega a Radicación</title>
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="./cropped-LOGO-HORIZONTAL-CORTO-e1649563500129-1.png" alt="Las Belenes">
+                <span>Facturación</span>
+            </div>
+            <p class="nav-label">Vistas</p>
+            <nav class="nav flex-column">
+                <button id="mostrarGlobal" class="nav-button active" type="button">
+                    <span class="nav-icon">⌂</span><span>Generales</span>
+                </button>
+                <button id="confirmadas" class="nav-button" type="button">
+                    <span class="nav-icon">✓</span><span>Confirmadas</span>
+                </button>
+                <button id="devoluciones" class="nav-button" type="button">
+                    <span class="nav-icon">↩</span><span>Devoluciones</span>
+                </button>
+                <button id="enviados" class="nav-button" type="button">
+                    <span class="nav-icon">→</span><span>Radicación</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <button id="anulacionPack" class="nav-button nav-button-danger" type="button"
+                    data-bs-toggle="modal" data-bs-target="#anulacionPaquete">
+                    <span class="nav-icon">!</span><span>Anular paquete</span>
+                </button>
+                <small>© 2026 Las Belenes</small>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="support-hero">
+                <div class="support-orb support-orb-one"></div>
+                <div class="support-orb support-orb-two"></div>
+                <div class="hero-content">
+                    <div>
+                        <span class="eyebrow">Gestión de facturación</span>
+                        <h1>Entrega a radicación</h1>
+                        <p>Consulta, prepara y controla la entrega de facturas desde un solo lugar.</p>
+                    </div>
+                    <article class="hero-stat">
+                        <span>Registros encontrados</span>
+                        <strong id="contador">0</strong>
+                        <small>En la consulta actual</small>
+                    </article>
+                </div>
+            </header>
+
+            <section class="filter-panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">Herramientas</span>
+                        <h2>Buscar y procesar</h2>
+                    </div>
+                    <p>Usa uno o varios criterios para encontrar los registros.</p>
+                </div>
+                <div class="filter-grid">
+                    <form id="formFactura" class="search-card">
+                        <label for="inputFactura">Número de factura</label>
+                        <div class="input-action">
+                            <input type="text" id="inputFactura" class="form-control" placeholder="Ej. NSB0001">
+                            <button class="support-primary-button" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <form id="formRadi" class="search-card">
+                        <label for="inputRadicado">Número de radicado</label>
+                        <div class="input-action">
+                            <input id="inputRadicado" type="text" class="form-control" placeholder="Ingresa el radicado">
+                            <button id="paquetes" class="support-primary-button" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <form id="formDia" class="search-card">
+                        <label for="inputDia">Fecha de factura</label>
+                        <div class="input-action">
+                            <input id="inputDia" type="date" class="form-control">
+                            <button class="support-primary-button" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <form id="formRadicado" class="search-card">
+                        <label for="entregaRadicacion">Paquete radicado</label>
+                        <div class="input-action">
+                            <input id="entregaRadicacion" type="text" class="form-control" placeholder="Número de paquete">
+                            <button class="support-primary-button" type="button" data-bs-toggle="modal"
+                                data-bs-target="#miModal">Enviar</button>
+                        </div>
+                    </form>
+                    <form id="formAnuladas" class="search-card">
+                        <label for="ingreso">Anulaciones por ingreso</label>
+                        <div class="input-action">
+                            <input type="text" id="ingreso" class="form-control" placeholder="Número de ingreso">
+                            <button class="support-secondary-button" type="submit">Buscar</button>
+                        </div>
+                    </form>
+                    <form id="formMasivo" class="search-card">
+                        <label for="envioFacturas">Envío masivo de facturas</label>
+                        <div class="input-action">
+                            <input type="text" id="envioFacturas" class="form-control" placeholder="Facturas separadas por comas">
+                            <button class="support-secondary-button" type="submit" data-bs-toggle="modal"
+                                data-bs-target="#miModal">Preparar</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section class="support-animated-table">
+                <header class="table-toolbar">
+                    <div>
+                        <span class="eyebrow">Resultados</span>
+                        <h2>Registros de entrega</h2>
+                    </div>
+                    <div class="pagination-control" aria-label="Paginación">
+                        <button id="btnAnterior" type="button" aria-label="Página anterior">‹</button>
+                        <span id="numeroPagina">Página 1</span>
+                        <button id="btnSiguiente" type="button" aria-label="Página siguiente">›</button>
+                    </div>
+                </header>
+                <div class="table-scroll">
+                    <table class="table tabla-facturas">
+                        <thead id="tablaCompleta">
+                            <tr>
+                                <th>Factura</th><th>Fecha factura</th><th>Valor</th><th>Observaciones</th>
+                                <th>Entidad</th><th>Radicado</th><th>Fecha radicado</th><th>Estado</th>
+                                <th>Estado entrega</th><th>Entrega a radicación</th>
+                                <th>Observaciones radicación</th><th>Fecha anulación</th><th>Estado RIPS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal fade" id="anulacionPaquete" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content support-modal">
+                <div class="modal-header support-modal-header">
+                    <div><span class="modal-kicker">Acción restringida</span><h5 class="modal-title">Anulación por radicado</h5></div>
+                    <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="anulacionForm">
+                        <label for="inputUptRadicado">Facturas por anular</label>
+                        <input id="inputUptRadicado" type="text" class="form-control" placeholder="Facturas separadas por comas">
+                        <label for="inputUptObservacion">Motivo de la anulación</label>
+                        <input id="inputUptObservacion" type="text" class="form-control" placeholder="Ej. falta de soportes">
+                        <label for="contraseñaRadicacion">Contraseña</label>
+                        <input type="password" id="contraseñaRadicacion" class="form-control" placeholder="Contraseña">
+                        <button type="submit" class="support-danger-button" data-bs-dismiss="modal">Anular facturas</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="miModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content support-modal">
+                <div class="modal-header support-modal-header">
+                    <div><span class="modal-kicker">Confirmación</span><h5 class="modal-title">Detalle de factura</h5></div>
+                    <button class="btn-close btn-close-white" type="button" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-summary">
+                        <div><span>Cantidad de facturas</span><strong id="modal_beneficios">—</strong></div>
+                        <div><span>Paquete radicado</span><strong id="modal_numfactura">—</strong></div>
+                    </div>
+                    <label for="modal_radicado">Facturas del paquete</label>
+                    <input type="text" class="form-control" id="modal_radicado"
+                        placeholder="NSB0001, NSB0002, NSB0003">
+                    <label for="contraseña">Contraseña</label>
+                    <input type="password" id="contraseña" class="form-control" placeholder="Contraseña">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="support-secondary-button" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" id="envio" class="support-primary-button" data-bs-dismiss="modal">Confirmar envío</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="events.js"></script>
+    <script type="module" src="forms.js"></script>
+    <script type="module" src="pagination.js"></script>
+    <script type="module" src="send.js"></script>
+</body>
+</html>

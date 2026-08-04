@@ -1,0 +1,6 @@
+node_modules/
+bk entrega armado/node_modules/
+fd entrega armado/node_modules/
+fd entrega armado/dist/
+.env
+npm-debug.log*
